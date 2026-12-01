@@ -31,8 +31,8 @@ The bank and ATM screens use the Vanta UI.
 
 ### Optional
 
-- [vanta-target](https://github.com/Vanta-Core-FiveM/vanta-target): with `setr UseTarget true`, branches and
-  ATMs use target instead of [E] prompts
+- [vanta-target](https://github.com/Vanta-Core-FiveM/vanta-target): branches and ATMs use target. Without it,
+  or with `setr UseTarget false`, they use [E] prompts
 - [vanta-phone](https://github.com/Vanta-Core-FiveM/vanta-phone): phone banking
 
 ## Installation

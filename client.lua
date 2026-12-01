@@ -104,6 +104,7 @@ CreateThread(function()
         AddTextComponentSubstringPlayerName(branch.label or Config.Blip.name)
         EndTextCommandSetBlipName(blip)
 
+        if Config.UseTarget then while GetResourceState('vanta-target') ~= 'started' do Wait(100) end end -- target points need it running
         if Config.UseTarget then
             exports['vanta-target']:AddBoxZone('vanta_bank_' .. i, branch.coords, 2.5, 2.5, { name = 'vanta_bank_' .. i, minZ = branch.coords.z - 1.5, maxZ = branch.coords.z + 1.5 }, {
                 options = { { icon = 'fas fa-building-columns', label = Lang:t('info.bank'), action = function() CreateThread(openBank) end } },

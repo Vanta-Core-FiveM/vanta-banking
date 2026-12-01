@@ -1,6 +1,6 @@
 Config = {}
 
-Config.UseTarget = GetConvar('UseTarget', 'false') == 'true' -- vanta-target at branches and ATMs (else [E] prompts)
+Config.UseTarget = GetConvar('UseTarget', 'true') ~= 'false' and GetResourceState('vanta-target') ~= 'missing' -- vanta-target at branches and ATMs (on by default; `setr UseTarget false` for [E] prompts)
 
 -- ── Branches (everything) and ATMs (cash in and out with a card) ───────────
 Config.Branches = {
