@@ -115,8 +115,8 @@
                 <h3>Open an account</h3>
                 <form class="form" data-form="open">
                     <label class="field"><span>Type</span><select name="kind"><option value="savings">Savings (${ov.limits ? ov.limits.savingsRate : ''}% interest)</option><option value="shared">Shared</option></select></label>
-                    <label class="field"><span>Name</span><input name="label" maxlength="30" placeholder="e.g. Rainy day" /></label>
-                    <label class="field"><span>Opening deposit (from checking)</span><input name="amount" inputmode="numeric" placeholder="0" /></label>
+                    <label class="field"><span>Name</span><input autocomplete="off" name="label" maxlength="30" placeholder="e.g. Rainy day" /></label>
+                    <label class="field"><span>Opening deposit (from checking)</span><input autocomplete="off" name="amount" inputmode="numeric" placeholder="0" /></label>
                     <button class="btn primary" type="submit">Open</button>
                 </form>
             </div>` : ''}`;
@@ -134,13 +134,13 @@
             <h1 style="margin-top:12px">${esc(a.label)}</h1>
             <p class="sub">${esc(TYPE_LABEL[a.type])} · ${esc(a.number || '')} · ${money(a.balance)}</p>
             <form class="form" data-form="cash">
-                <label class="field"><span>Amount</span><input name="amount" inputmode="numeric" placeholder="0" /></label>
+                <label class="field"><span>Amount</span><input autocomplete="off" name="amount" inputmode="numeric" placeholder="0" /></label>
                 ${canDeposit ? '<button class="btn primary" type="submit" name="op" value="Deposit">Deposit cash</button>' : ''}
                 ${canWithdraw ? '<button class="btn" type="submit" name="op" value="Withdraw">Withdraw cash</button>' : ''}
             </form>
             ${own ? `
             <div class="row-actions">
-                <form class="form" data-form="rename" style="flex:1"><label class="field"><span>Rename</span><input name="label" maxlength="30" value="${esc(a.label)}" /></label><button class="btn" type="submit">Save</button></form>
+                <form class="form" data-form="rename" style="flex:1"><label class="field"><span>Rename</span><input autocomplete="off" name="label" maxlength="30" value="${esc(a.label)}" /></label><button class="btn" type="submit">Save</button></form>
                 <button class="btn danger" data-act="close" style="align-self:end">Close account</button>
             </div>` : ''}
             ${d && d.members ? `
@@ -152,9 +152,9 @@
                         <div class="right"><button class="btn small danger" data-remove-member="${esc(m.citizenid)}">Remove</button></div></div>`).join('') || '<div class="empty">No members yet</div>'}
                 </div>
                 <form class="form" data-form="member" style="margin-top:10px">
-                    <label class="field"><span>Player ID, phone or citizen ID</span><input name="player" /></label>
+                    <label class="field"><span>Player ID, phone or citizen ID</span><input autocomplete="off" name="player" /></label>
                     <label class="field"><span>Access</span><select name="role">${Object.entries(ROLE_LABEL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
-                    <label class="field"><span>Daily limit (0 = none)</span><input name="limit" inputmode="numeric" value="0" /></label>
+                    <label class="field"><span>Daily limit (0 = none)</span><input autocomplete="off" name="limit" inputmode="numeric" value="0" /></label>
                     <button class="btn" type="submit">Add / update</button>
                 </form>
             </div>` : ''}
@@ -175,9 +175,9 @@
         <form class="form" data-form="transfer">
             <label class="field"><span>From</span><select name="from">${accountOptions('withdraw')}</select></label>
             <label class="field"><span>To one of yours</span><select name="toOwn"><option value="">Someone else…</option>${accountOptions('deposit')}</select></label>
-            <label class="field"><span>Account or phone number</span><input name="to" placeholder="VB12345678 / US0… / 5551234567" /></label>
-            <label class="field"><span>Amount</span><input name="amount" inputmode="numeric" placeholder="0" /></label>
-            <label class="field"><span>Reference</span><input name="reason" maxlength="80" placeholder="What it's for" /></label>
+            <label class="field"><span>Account or phone number</span><input autocomplete="off" name="to" placeholder="VB12345678 / US0… / 5551234567" /></label>
+            <label class="field"><span>Amount</span><input autocomplete="off" name="amount" inputmode="numeric" placeholder="0" /></label>
+            <label class="field"><span>Reference</span><input autocomplete="off" name="reason" maxlength="80" placeholder="What it's for" /></label>
             <button class="btn primary" type="submit">Send</button>
         </form>`;
 
@@ -200,8 +200,8 @@
                 <h3>Order a card (${money(ov.limits ? ov.limits.cardFee : 0)})</h3>
                 <form class="form" data-form="card">
                     <label class="field"><span>Account</span><select name="account">${own.map((a) => `<option value="${esc(a.ref)}">${esc(a.label)}</option>`).join('')}</select></label>
-                    <label class="field"><span>PIN (4 digits)</span><input name="pin" type="password" inputmode="numeric" maxlength="4" /></label>
-                    <label class="field"><span>Repeat PIN</span><input name="pin2" type="password" inputmode="numeric" maxlength="4" /></label>
+                    <label class="field"><span>PIN (4 digits)</span><input name="pin" type="password" autocomplete="new-password" inputmode="numeric" maxlength="4" /></label>
+                    <label class="field"><span>Repeat PIN</span><input name="pin2" type="password" autocomplete="new-password" inputmode="numeric" maxlength="4" /></label>
                     <button class="btn primary" type="submit">Order card</button>
                 </form>
             </div>`;
@@ -252,14 +252,14 @@
                     <small>${money(loan.installment)} per payment · next ${when(loan.due)}${loan.missed ? ` · ${loan.missed} missed` : ''}</small></div>
                     <div class="right">${loan.status === 'defaulted' ? '<span class="pill red">Defaulted</span>' : '<span class="pill blue">Active</span>'}</div></div>
                 <form class="form" data-form="repay" style="margin-top:10px">
-                    <label class="field"><span>Pay off (from checking)</span><input name="amount" inputmode="numeric" value="${loan.owed}" /></label>
+                    <label class="field"><span>Pay off (from checking)</span><input autocomplete="off" name="amount" inputmode="numeric" value="${loan.owed}" /></label>
                     <button class="btn primary" type="submit">Repay</button>
                 </form>
             </div>` : l.offer ? `
             <div class="section">
                 <h3>Take a loan</h3>
                 <form class="form" data-form="loan">
-                    <label class="field"><span>Amount (up to ${money(l.offer.max)})</span><input name="amount" inputmode="numeric" placeholder="0" /></label>
+                    <label class="field"><span>Amount (up to ${money(l.offer.max)})</span><input autocomplete="off" name="amount" inputmode="numeric" placeholder="0" /></label>
                     <button class="btn primary" type="submit">Borrow</button>
                 </form>
             </div>` : ''}`;
@@ -354,7 +354,7 @@
                 <div class="atm__balance"><small>Available</small><strong>${money(s.balance)}</strong></div>
                 <div class="atm__quick">${(s.quick || []).map((n) => `<button class="btn" data-withdraw="${n}">${money(n)}</button>`).join('')}<button class="btn" data-atm="other">Other…</button></div>
                 <form class="form" data-atm-form style="grid-template-columns:1fr auto auto">
-                    <label class="field"><span>Amount</span><input name="amount" inputmode="numeric" placeholder="0" /></label>
+                    <label class="field"><span>Amount</span><input autocomplete="off" name="amount" inputmode="numeric" placeholder="0" /></label>
                     <button class="btn primary" type="submit" value="withdraw">Withdraw</button>
                     <button class="btn" type="submit" value="deposit">Deposit</button>
                 </form>
