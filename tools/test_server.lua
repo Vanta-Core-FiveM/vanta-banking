@@ -397,9 +397,13 @@ positions[1] = AT_BANK
 check('someone else can\'t pay your bill for you', branch(2, 'PayInvoice', { invoice = 1 }).error == 'no_invoice')
 local emsAccount = Bank.OwnedBy('job', 'ambulance')[1]
 local emsBefore = emsAccount.balance
+local paidEvents = {}
+AddEventHandler('vanta-banking:server:InvoicePaid', function(id) paidEvents[#paidEvents + 1] = id end)
 check('paying a bill', branch(1, 'PayInvoice', { invoice = 1 }).ok and db.invoices[1].status == 'paid' and emsAccount.balance == emsBefore + 300)
+check('paying a bill fires InvoicePaid with its id', #paidEvents == 1 and paidEvents[1] == 1)
 now = now + 5000
 check('a bill can\'t be paid twice', branch(1, 'PayInvoice', { invoice = 1 }).error == 'no_invoice')
+check('a refused payment fires no InvoicePaid', #paidEvents == 1)
 Bank.CreateInvoice({ kind = 'fine', senderType = 'job', sender = 'police', senderName = 'Police', recipient = 'B', amount = 500, reason = 'Speeding' })
 clock = clock + 25 * 3600
 local overdue = MySQL.query.await("SELECT id, recipient FROM vbank_invoices WHERE status = 'unpaid' AND late = 0 AND due_at < NOW()")

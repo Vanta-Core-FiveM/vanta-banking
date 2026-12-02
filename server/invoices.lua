@@ -118,6 +118,8 @@ function Ops.PayInvoice(src, data, channel)
     local late = inv.late == 1 or inv.late == true
     Bank.AdjustScore(cid, late and 0 or Config.Credit.InvoicePaidOnTime)
     if inv.sender_type == 'player' then notifyCharacter(inv.sender, Lang:t('info.invoice_paid', { amount = inv.amount, name = Bank.Name(Player) }), 'success') end
+    -- server-only event (TriggerEvent, not networked): e.g. vanta-mechanicjob pays commission on it
+    TriggerEvent('vanta-banking:server:InvoicePaid', inv.id)
     return { ok = true }
 end
 
